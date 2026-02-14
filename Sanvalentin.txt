@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cita de San Valentín</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif; /* Fuente más elegante y profesional */
+            background-color: #fce4ec; /* Fondo rosado pastel sólido */
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #ad1457;
+        }
+
+        /* Animación de hojas cayendo */
+        .leaf {
+            position: absolute;
+            width: 12px; /* Reducido para móviles */
+            height: 12px; /* Reducido para móviles */
+            background: #e91e63;
+            border-radius: 50% 0 50% 0;
+            animation: fall linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px; /* Reducido para móviles */
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Sombra más suave */
+            max-width: 90%; /* Responsive para móviles */
+            width: 100%;
+            z-index: 1;
+            border: 1px solid #f8bbd9; /* Borde sutil */
+        }
+
+        h1 {
+            font-size: 1.8em; /* Reducido para móviles */
+            margin-bottom: 20px;
+            color: #c2185b;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Sombra más ligera */
+        }
+
+        .buttons {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column; /* Apilar botones verticalmente en móviles */
+            align-items: center;
+        }
+
+        button {
+            font-size: 1.2em; /* Ajustado para móviles */
+            padding: 15px 30px; /* Aumentado para mejor toque en móviles (mínimo 44px recomendado) */
+            margin: 10px;
+            border: 1px solid #e91e63;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.5s ease; /* Transición más suave */
+            font-weight: normal;
+            font-family: inherit;
+            min-width: 120px; /* Ancho mínimo para botones */
+        }
+
+        #yesBtn {
+            background: #ff80ab;
+            color: white;
+            transform: scale(1);
+        }
+
+        #noBtn {
+            background: #fce4ec;
+            color: #c2185b;
+            position: relative;
+        }
+
+        #message {
+            font-size: 1em; /* Ajustado para móviles */
+            margin-top: 20px;
+            color: #ad1457;
+            font-style: italic;
+            transition: opacity 0.5s ease; /* Suavizar aparición */
+        }
+
+        #counter {
+            font-size: 0.9em; /* Ajustado para móviles */
+            margin-top: 10px;
+            color: #e91e63;
+            transition: opacity 0.5s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Media query específica para iPhone (ancho típico 375px-414px) */
+        @media only screen and (max-width: 414px) {
+            .container {
+                padding: 20px; /* Más compacto */
+                max-width: 95%;
+            }
+            h1 {
+                font-size: 1.6em;
+            }
+            button {
+                font-size: 1.1em;
+                padding: 12px 25px;
+            }
+            .leaf {
+                width: 10px;
+                height: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hojas cayendo animadas, menos densas para móviles -->
+    <div class="leaf" style="left: 10%; animation-duration: 8s;"></div>
+    <div class="leaf" style="left: 20%; animation-duration: 10s;"></div>
+    <div class="leaf" style="left: 30%; animation-duration: 9s;"></div>
+    <div class="leaf" style="left: 40%; animation-duration: 11s;"></div>
+    <div class="leaf" style="left: 50%; animation-duration: 7s;"></div>
+    <div class="leaf" style="left: 60%; animation-duration: 12s;"></div>
+    <div class="leaf" style="left: 70%; animation-duration: 8.5s;"></div>
+    <div class="leaf" style="left: 80%; animation-duration: 10.5s;"></div>
+    <div class="leaf" style="left: 90%; animation-duration: 9.5s;"></div>
+
+    <div class="container">
+        <h1>¿Quieres ser mi San Valentín?</h1>
+        <div class="buttons">
+            <button id="yesBtn">Sí</button>
+            <button id="noBtn">No</button>
+        </div>
+        <div id="message" class="hidden"></div>
+        <div id="counter" class="hidden"></div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const counter = document.getElementById('counter');
+
+        let noCount = 0;
+        const messages = [
+            "¿Estás segura?",
+            "Realmente segura?",
+            "¿Estás muy segurita?",
+            "Tú sabes que lloro...",
+            "No me amas...",
+            "Por favor, di que sí...",
+            "¡No puedo vivir sin ti!",
+            "Última oportunidad..."
+        ];
+
+        noBtn.addEventListener('click', () => {
+            noCount++;
+            // Agrandar el botón "Sí" de manera más gradual y suave
+            const scale = 1 + noCount * 0.1; // Crecimiento más lento
+            yesBtn.style.transform = `scale(${scale})`;
+
+            // Mover el botón "No" a una posición aleatoria con transición suave, limitado para móviles
+            const maxX = window.innerWidth - 120; // Ajustado para ancho mínimo del botón
+            const maxY = window.innerHeight - 60; // Ajustado para altura
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            // Mostrar mensaje progresivo con transición
+            if (noCount <= messages.length) {
+                message.textContent = messages[noCount - 1];
+                message.classList.remove('hidden');
+            } else {
+                message.textContent = "¡Por favor, di que sí!";
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            // Ocultar botones y mostrar mensaje final con transición
+            yesBtn.classList.add('hidden');
+            noBtn.classList.add('hidden');
+            message.textContent = "Gracias por ser el amor de mi vida, te amo Catalina Cubillos.";
+            message.classList.remove('hidden');
+
+            // Calcular y mostrar contador de días, horas y minutos desde 04/09/2024
+            const startDate = new Date('2024-09-04'); // Fecha de inicio
+            const today = new Date();
+            const diffTime = Math.abs(today - startDate);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const diffHours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const diffMinutes = Math.floor((diffTime % (1000 * 60 * 60)) / (1000 * 60));
+            counter.textContent = `Han pasado ${diffDays} días, ${diffHours} horas y ${diffMinutes} minutos desde que nos conocimos.`;
+            counter.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
